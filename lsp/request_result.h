@@ -17,6 +17,9 @@ public:
 	using TaskType   = TaskFunction<T>;
 	using FutureType = std::future<T>;
 
+	RequestResult(RequestResult&&) noexcept = default;
+	RequestResult& operator=(RequestResult&&) noexcept = default;
+
 	RequestResult(ValueType&& value, RequestId requestId = {})
 		: m_result(std::move(value))
 		, m_requestId(std::move(requestId))
